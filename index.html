@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>usd1.fun - launch on pump.fun</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0c0c0c; 
+            color: #fff; 
+            line-height: 1.5;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .header { 
+            background: #141414; 
+            border-bottom: 1px solid #1f1f1f;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        .header-wrap { 
+            max-width: 1280px; 
+            margin: 0 auto; 
+            padding: 12px 24px;
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+        }
+        
+        .site-name { 
+            font-size: 20px; 
+            font-weight: 700; 
+            color: #4ade80;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+        
+        .site-name:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+        }
+        
+        .site-name:active {
+            transform: scale(0.95);
+        }
+        
+        .nav { 
+            display: flex; 
+            gap: 24px;
+        }
+        
+        .nav a { 
+            color: #999; 
+            text-decoration: none; 
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4ade80;
+            transition: width 0.3s;
+        }
+        
+        .nav a:hover { 
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        
+        .nav a:hover::after {
+            width: 100%;
+        }
+        
+        .nav a.active { 
+            color: #4ade80;
+        }
+        
+        .nav a.active::after {
+            width: 100%;
+        }
+        
+        .wallet-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .balance {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4ade80;
+            padding: 8px 12px;
+            background: #1a2e1a;
+            border: 1px solid #4ade80;
+            border-radius: 6px;
+            display: none;
+            transition: all 0.3s;
+        }
+        
+        .balance.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        .balance:hover {
+            transform: scale(1.05);
+        }
+        
+        .wallet { 
+            padding: 8px 16px;
+            background: #1f1f1f;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            color: #999;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wallet::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(74, 222, 128, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+        
+        .wallet:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .wallet:hover { 
+            background: #252525;
+            border-color: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .wallet:active {
+            transform: translateY(0);
+        }
+        
+        .wallet.active { 
+            background: #1a2e1a;
+            border-color: #4ade80;
+            color: #4ade80;
+            animation: pulse 2s infinite;
+        }
+        
+        .page { 
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .page.show { display: block; }
+        
+        .wrap { 
+            max-width: 1280px; 
+            margin: 0 auto; 
+            padding: 24px;
+        }
+        
+        .home-hero { 
+            text-align: center; 
+            padding: 80px 20px 60px;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .home-hero h1 { 
+            font-size: 48px; 
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.1;
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        .home-hero p { 
+            font-size: 18px; 
+            color: #999; 
+            margin-bottom: 32px;
+            animation: slideDown 0.5s ease-out 0.1s both;
+        }
+        
+        .big-btn { 
+            padding: 14px 28px;
+            background: #4ade80;
+            border: none;
+            border-radius: 6px;
+            color: #000;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.5s ease-out 0.2s both;
+        }
+        
+        .big-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .big-btn:hover::before {
+            left: 100%;
+        }
+        
+        .big-btn:hover { 
+            background: #3dc970;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(74, 222, 128, 0.4);
+        }
+        
+        .big-btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+        
+        .profile-box { 
+            background: #141414;
+            border: 1px solid #1f1f1f;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            animation: slideDown 0.4s ease-out;
+        }
+        
+        .profile-box:hover {
+            border-color: #2a2a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .profile-head { 
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .pfp { 
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #1f1f1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .pfp:hover {
+            transform: rotate(360deg) scale(1.1);
+            background: #252525;
+        }
+        
+        .profile-info h2 { 
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        
+        .addr { 
+            font-size: 13px;
+            color: #666;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .addr:hover {
+            color: #4ade80;
+        }
+        
+        .stats { 
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .stat { 
+            background: #0c0c0c;
+            padding: 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .stat:hover {
+            background: #1a1a1a;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(74, 222, 128, 0.2);
+        }
+        
+        .stat-num { 
+            font-size: 24px;
+            font-weight: 700;
+            color: #4ade80;
+            display: block;
+            transition: all 0.3s;
+        }
+        
+        .stat:hover .stat-num {
+            transform: scale(1.1);
+        }
+        
+        .stat-label { 
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+        
+        .earnings-box { 
+            background: #141414;
+            border: 1px solid #1f1f1f;
+            border-radius: 8px;
+            padding: 24px;
+            transition: all 0.3s;
+            animation: slideDown 0.4s ease-out 0.1s both;
+        }
+        
+        .earnings-box:hover {
+            border-color: #2a2a2a;
+            transform: translateY(-2px);
+        }
+        
+        .earnings-box h3 { 
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .earnings-amt { 
+            font-size: 32px;
+            font-weight: 700;
+            color: #4ade80;
+            margin-bottom: 16px;
+            animation: pulse 2s infinite;
+        }
+        
+        .claim { 
+            width: 100%;
+            padding: 12px;
+            background: #1f1f1f;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: not-allowed;
+            transition: all 0.2s;
+        }
+        
+        .top-bar { 
+            margin-bottom: 24px;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        .top-bar h1 { font-size: 28px; margin-bottom: 4px; }
+        .top-bar p { font-size: 14px; color: #666; }
+        
+        .layout { 
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .form-box { 
+            background: #141414;
+            border: 1px solid #1f1f1f;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+            animation: slideDown 0.4s ease-out;
+        }
+        
+        .form-box:hover {
+            border-color: #2a2a2a;
+        }
+        
+        .input-group { 
+            margin-bottom: 16px;
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        .input-group label { 
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            transition: color 0.2s;
+        }
+        
+        .input-group:focus-within label {
+            color: #4ade80;
+        }
+        
+        .input-group input,
+        .input-group textarea { 
+            width: 100%;
+            padding: 10px 12px;
+            background: #0c0c0c;
+            border: 1px solid #2a2a2a;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        
+        .input-group input:focus,
+        .input-group textarea:focus { 
+            outline: none;
+            border-color: #4ade80;
+            box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .input-group textarea { 
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .img-upload { 
+            width: 100%;
+            height: 140px;
+            border: 2px dashed #2a2a2a;
+            border-radius: 6px;
+            background: #0c0c0c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .img-upload:hover { 
+            border-color: #4ade80;
+            background: #0f0f0f;
+            transform: scale(1.02);
+        }
+        
+        .img-upload.dragging {
+            border-color: #4ade80;
+            background: rgba(74, 222, 128, 0.05);
+            transform: scale(1.05);
+        }
+        
+        .img-upload-text { 
+            font-size: 13px;
+            color: #666;
+            transition: all 0.2s;
+        }
+        
+        .img-upload:hover .img-upload-text {
+            color: #4ade80;
+            transform: scale(1.1);
+        }
+        
+        .img-preview { 
+            display: none;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .img-upload.has-img { 
+            border-style: solid; 
+            border-color: #4ade80;
+        }
+        .img-upload.has-img .img-upload-text { display: none; }
+        .img-upload.has-img .img-preview { display: block; }
+        
+        .create-btn { 
+            width: 100%;
+            padding: 12px;
+            background: #4ade80;
+            border: none;
+            border-radius: 6px;
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .create-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .create-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .create-btn:hover { 
+            background: #3dc970;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 222, 128, 0.4);
+        }
+        
+        .create-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .sticky { 
+            position: sticky;
+            top: 80px;
+        }
+        
+        .preview-box { 
+            background: #141414;
+            border: 1px solid #1f1f1f;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.3s;
+            animation: slideDown 0.4s ease-out 0.1s both;
+        }
+        
+        .preview-box:hover {
+            border-color: #2a2a2a;
+            transform: translateY(-2px);
+        }
+        
+        .preview-box h4 { 
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        
+        .token-prev { 
+            background: #0c0c0c;
+            border: 1px solid #1f1f1f;
+            border-radius: 6px;
+            padding: 16px;
+            transition: all 0.3s;
+        }
+        
+        .token-prev:hover {
+            border-color: #2a2a2a;
+            transform: scale(1.02);
+        }
+        
+        .token-top { 
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .token-img { 
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #1f1f1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #666;
+            flex-shrink: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .token-prev:hover .token-img {
+            transform: rotate(360deg);
+        }
+        
+        .token-img img { 
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .token-name { 
+            font-size: 16px;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+        
+        .token-prev:hover .token-name {
+            color: #4ade80;
+        }
+        
+        .token-ticker { 
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .token-desc { 
+            font-size: 13px;
+            color: #999;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        
+        .token-links { 
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        
+        .link { 
+            padding: 5px 10px;
+            background: #1f1f1f;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #4ade80;
+            text-decoration: none;
+            transition: all 0.2s;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .link:hover {
+            background: #2a2a2a;
+            transform: translateY(-2px);
+        }
+        
+        .rewards-box { 
+            background: #141414;
+            border: 1px solid #1f1f1f;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+            animation: slideDown 0.4s ease-out 0.2s both;
+        }
+        
+        .rewards-box:hover {
+            border-color: #2a2a2a;
+            transform: translateY(-2px);
+        }
+        
+        .rewards-box h4 { 
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .rewards-box p { 
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .reward-row { 
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #0c0c0c;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            font-size: 13px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .reward-row:hover {
+            background: #1a1a1a;
+            transform: translateX(4px);
+        }
+        
+        .reward-row span:first-child { color: #999; }
+        .reward-row span:last-child { color: #4ade80; font-weight: 600; }
+        
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: #141414;
+            border: 1px solid #4ade80;
+            border-radius: 6px;
+            padding: 12px 20px;
+            color: #4ade80;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideDown 0.3s ease-out;
+            box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-overlay.show {
+            display: flex;
+        }
+        
+        .modal {
+            background: #141414;
+            border: 2px solid #4ade80;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+            animation: slideDown 0.4s ease-out;
+            box-shadow: 0 20px 60px rgba(74, 222, 128, 0.4);
+        }
+        
+        .modal-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease-out;
+        }
+        
+        .modal-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #4ade80;
+            margin-bottom: 12px;
+        }
+        
+        .modal-text {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .modal-btn {
+            padding: 12px 32px;
+            background: #4ade80;
+            border: none;
+            border-radius: 6px;
+            color: #000;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-btn:hover {
+            background: #3dc970;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 222, 128, 0.4);
+        }
+        
+        @media (max-width: 1024px) { 
+            .layout { grid-template-columns: 1fr; }
+            .sticky { position: static; }
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-wrap">
+            <div class="site-name" onclick="go('home')">usd1.fun</div>
+            <div class="nav">
+                <a id="nav-home" onclick="go('home')">home</a>
+                <a id="nav-create" class="active" onclick="go('create')">[create a coin]</a>
+                <a id="nav-chat" onclick="showNotif('chat coming soon!')">chat</a>
+                <a id="nav-profile" onclick="go('profile')">profile</a>
+            </div>
+            <div class="wallet-area">
+                <div class="balance" id="balance">100 $USD1</div>
+                <div class="wallet" id="wallet" onclick="toggleWallet()">connect wallet</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-home" class="page">
+        <div class="home-hero">
+            <h1>launch your first token on pump.fun</h1>
+            <p>usd1.fun launchpad - create and deploy tokens to pump.fun instantly</p>
+            <button class="big-btn" onclick="go('create')">create a coin</button>
+        </div>
+    </div>
+
+    <div id="page-profile" class="page">
+        <div class="wrap">
+            <div class="profile-box">
+                <div class="profile-head">
+                    <div class="pfp" onclick="showNotif('pfp uploads coming soon!')">👤</div>
+                    <div class="profile-info">
+                        <h2>anon</h2>
+                        <div class="addr" id="wallet-display" onclick="copyAddr()">connect wallet</div>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat" onclick="showNotif('no coins launched yet')">
+                        <span class="stat-num" id="coins-launched">0</span>
+                        <span class="stat-label">coins launched</span>
+                    </div>
+                    <div class="stat" onclick="showNotif('no volume yet')">
+                        <span class="stat-num">0</span>
+                        <span class="stat-label">volume</span>
+                    </div>
+                    <div class="stat" onclick="showNotif('no holders yet')">
+                        <span class="stat-num">0</span>
+                        <span class="stat-label">holders</span>
+                    </div>
+                </div>
+            </div>
+            <div class="earnings-box">
+                <h3>creator fees earned</h3>
+                <div class="earnings-amt">$0.00</div>
+                <button class="claim" onclick="showNotif('no fees to claim')">claim</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-create" class="page show">
+        <div class="wrap">
+            <div class="top-bar">
+                <h1>[create a coin on pump.fun]</h1>
+                <p>launch your token to pump.fun in seconds</p>
+            </div>
+            <div class="layout">
+                <div class="form-box">
+                    <div>
+                        <div class="input-group">
+                            <label>name</label>
+                            <input type="text" id="name" placeholder="doge coin" required>
+                        </div>
+                        <div class="input-group">
+                            <label>ticker</label>
+                            <input type="text" id="ticker" placeholder="DOGE" required>
+                        </div>
+                        <div class="input-group">
+                            <label>description</label>
+                            <textarea id="desc" placeholder="much wow..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>image</label>
+                            <div class="img-upload" id="uploader" onclick="document.getElementById('file').click()">
+                                <div class="img-upload-text">click to upload image</div>
+                                <img id="img-prev" class="img-preview">
+                            </div>
+                            <input type="file" id="file" accept="image/*" style="display:none">
+                        </div>
+                        <div class="input-group">
+                            <label>twitter (optional)</label>
+                            <input type="text" id="twitter" placeholder="@dogecoin">
+                        </div>
+                        <div class="input-group">
+                            <label>telegram (optional)</label>
+                            <input type="text" id="telegram" placeholder="t.me/dogecoin">
+                        </div>
+                        <div class="input-group">
+                            <label>website (label>
+                            <input type="url" id="website" placeholder="https://dogecoin.com">
+                        </div>
+                        <button type="button" class="create-btn" onclick="submit()">create coin on pump.fun (2 $USD1)</button>
+                    </div>
+                </div>
+                <div class="sticky">
+                    <div class="preview-box">
+                        <h4>preview</h4>
+                        <div class="token-prev">
+                            <div class="token-top">
+                                <div class="token-img" id="prev-img">?</div>
+                                <div>
+                                    <div class="token-name" id="prev-name">token name</div>
+                                    <div class="token-ticker" id="prev-ticker">$TICKER</div>
+                                </div>
+                            </div>
+                            <div class="token-desc" id="prev-desc">your description here...</div>
+                            <div class="token-links" id="prev-links"></div>
+                        </div>
+                    </div>
+                    <div class="rewards-box">
+                        <h4>💰 creator rewards on pump.fun</h4>
+                        <p>earn fees when your token hits milestones on pump.fun</p>
+                        <div class="reward-row" onclick="showNotif('0.5% of all trades')">
+                            <span>trading fee share</span>
+                            <span>0.5%</span>
+                        </div>
+                        <div class="reward-row" onclick="showNotif('earn 300 $USD1 at $69k market cap')">
+                            <span>at $69k mcap</span>
+                            <span>300 $USD1</span>
+                        </div>
+                        <div class="reward-row" onclick="showNotif('earn 600 $USD1 when token graduates')">
+                            <span>at graduation</span>
+                            <span>600 $USD1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-icon">🚀</div>
+            <h2 class="modal-title">Token Launched!</h2>
+            <p class="modal-text">Your token has been successfully deployed to pump.fun</p>
+            <button class="modal-btn" onclick="closeModal()">Awesome!</button>
+        </div>
+    </div>
+
+    <script>
+        let connected = false;
+        let walletBalance = 100;
+        let coinsCreated = 0;
+        const addr = '47d5HXSnv1vDStcZzyqyf1zP1UUaTjsxj2kf5qBu7XKn';
+
+        function go(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
+            document.querySelectorAll('.nav a').forEach(n => n.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('show');
+            document.getElementById('nav-' + page).classList.add('active');
+        }
+
+        function toggleWallet() {
+            const btn = document.getElementById('wallet');
+            const display = document.getElementById('wallet-display');
+            const balance = document.getElementById('balance');
+            
+            if (!connected) {
+                connected = true;
+                btn.classList.add('active');
+                btn.textContent = addr.slice(0,4) + '...' + addr.slice(-4);
+                display.textContent = addr;
+                balance.classList.add('show');
+                showNotif('wallet connected!');
+            } else {
+                connected = false;
+                btn.classList.remove('active');
+                btn.textContent = 'connect wallet';
+                display.textContent = 'connect wallet';
+                balance.classList.remove('show');
+                showNotif('wallet disconnected');
+            }
+        }
+
+        function showNotif(msg) {
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = msg;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => notif.remove(), 2000);
+        }
+
+        function copyAddr() {
+            if (connected) {
+                navigator.clipboard.writeText(addr);
+                showNotif('address copied!');
+            }
+        }
+
+        const uploader = document.getElementById('uploader');
+        
+        uploader.ondragover = e => {
+            e.preventDefault();
+            uploader.classList.add('dragging');
+        };
+        
+        uploader.ondragleave = () => {
+            uploader.classList.remove('dragging');
+        };
+        
+        uploader.ondrop = e => {
+            e.preventDefault();
+            uploader.classList.remove('dragging');
+            const f = e.dataTransfer.files[0];
+            if (f && f.type.startsWith('image/')) {
+                loadImage(f);
+            }
+        };
+
+        document.getElementById('file').onchange = e => {
+            const f = e.target.files[0];
+            if (f) loadImage(f);
+        };
+
+        function loadImage(f) {
+            const r = new FileReader();
+            r.onload = e => {
+                document.getElementById('img-prev').src = e.target.result;
+                document.getElementById('uploader').classList.add('has-img');
+                document.getElementById('prev-img').innerHTML = `<img src="${e.target.result}">`;
+                showNotif('image uploaded!');
+            };
+            r.readAsDataURL(f);
+        }
+
+        document.getElementById('name').oninput = e => {
+            document.getElementById('prev-name').textContent = e.target.value || 'token name';
+        };
+
+        document.getElementById('ticker').oninput = e => {
+            document.getElementById('prev-ticker').textContent = e.target.value ? '$' + e.target.value.toUpperCase() : '$TICKER';
+        };
+
+        document.getElementById('desc').oninput = e => {
+            document.getElementById('prev-desc').textContent = e.target.value || 'your description here...';
+        };
+
+        function updateLinks() {
+            const links = document.getElementById('prev-links');
+            links.innerHTML = '';
+            const tw = document.getElementById('twitter').value;
+            const tg = document.getElementById('telegram').value;
+            const ws = document.getElementById('website').value;
+            if (ws) links.innerHTML += `<a class="link" href="${ws}" target="_blank">🌐 web</a>`;
+            if (tw) links.innerHTML += `<a class="link" href="https://x.com/${tw.replace('@','')}" target="_blank">𝕏 twitter</a>`;
+            if (tg) links.innerHTML += `<a class="link" href="${tg}" target="_blank">✈️ tg</a>`;
+        }
+
+        document.getElementById('twitter').oninput = updateLinks;
+        document.getElementById('telegram').oninput = updateLinks;
+        document.getElementById('website').oninput = updateLinks;
+
+        function submit() {
+            if (!connected) {
+                showNotif('connect wallet first!');
+                return;
+            }
+            
+            walletBalance -= 2;
+            document.getElementById('balance').textContent = walletBalance + ' $USD1';
+            
+            coinsCreated++;
+            document.getElementById('coins-launched').textContent = coinsCreated;
+            
+            // Show modal
+            document.getElementById('modalOverlay').classList.add('show');
+            
+            setTimeout(() => {
+                showNotif('2 $USD1 deducted from wallet');
+            }, 2000);
+        }
+        
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
